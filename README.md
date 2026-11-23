@@ -1,3 +1,39 @@
+# silverstripe/reports: CMS 6 without silverstripe/cms
+
+*Maintained by [Restruct](https://github.com/restruct). If this fork saves you time, you can [support ongoing maintenance](https://github.com/sponsors/restruct).*
+
+This is a temporary fork of [silverstripe/silverstripe-reports](https://github.com/silverstripe/silverstripe-reports) for CMS 6 projects that run framework and admin without `silverstripe/cms`. Upstream `6.x` requires `silverstripe/cms`, although only two of its reports need pages ([silverstripe/silverstripe-reports#230](https://github.com/silverstripe/silverstripe-reports/issues/230)). This fork is upstream `6.3.1` plus the fix proposed in [silverstripe/silverstripe-reports#255](https://github.com/silverstripe/silverstripe-reports/pull/255), and changes nothing else. The package name stays `silverstripe/reports`.
+
+What the fix does:
+
+- `silverstripe/cms` moves from `require` to `suggest` (and `require-dev`).
+- Without cms, the site-wide content report, the broken external links report, `admin/externallinks` and `CheckExternalLinksTask` switch themselves off. `admin/reports` loads and lists the reports that do not need pages, such as the users, groups and permissions report.
+- With cms installed, nothing changes.
+
+> **What to expect from this fork**
+>
+> - **One fix only.** The fork carries #255 and nothing else. Feature requests and other bug fixes belong upstream.
+> - **Security fixes.** If upstream releases a security fix for reports before #255 ships, the fork is rebased onto that release and tagged again (`6.3.x-p1`).
+> - **Retired when upstream releases #255.** Then remove the repository entry below and go back to a normal `silverstripe/reports` constraint. The fork may be archived after that.
+> - **Not affiliated with or endorsed by Silverstripe.** The fix is ours; do not report problems with this fork to Silverstripe. Found a vulnerability in Silverstripe's code? Report it to [security@silverstripe.org](mailto:security@silverstripe.org). In this fork's change? Email [dev@restruct.nl](mailto:dev@restruct.nl).
+
+## Quick start
+
+Add the fork to the project's `composer.json` and pin the patch tag exactly, so later upstream releases (which do not have the fix yet) are not picked over it:
+
+```json
+"repositories": [
+    {"type": "vcs", "url": "https://github.com/restruct/silverstripe-reports", "only": ["silverstripe/reports"]}
+],
+"require": {
+    "silverstripe/reports": "6.3.1-p1"
+}
+```
+
+Then run `composer update silverstripe/reports`, and `composer why silverstripe/cms` to see whether anything else still pulls cms in.
+
+---
+
 # Reports
 
 [![CI](https://github.com/silverstripe/silverstripe-reports/actions/workflows/ci.yml/badge.svg)](https://github.com/silverstripe/silverstripe-reports/actions/workflows/ci.yml)
